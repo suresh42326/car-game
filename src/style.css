@@ -1,0 +1,244 @@
+/* Modern CSS Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+:root {
+  /* Color Palette - Cyberpunk Racing Theme */
+  --primary-cyan: hsl(180, 100%, 50%);
+  --primary-magenta: hsl(320, 100%, 50%);
+  --accent-yellow: hsl(50, 100%, 60%);
+  --dark-bg: hsl(240, 20%, 8%);
+  --dark-panel: hsl(240, 15%, 12%);
+  --dark-overlay: hsla(240, 20%, 8%, 0.85);
+  --text-primary: hsl(0, 0%, 95%);
+  --text-secondary: hsl(0, 0%, 70%);
+  --glow-cyan: 0 0 10px var(--primary-cyan), 0 0 20px var(--primary-cyan);
+  --glow-magenta: 0 0 10px var(--primary-magenta), 0 0 20px var(--primary-magenta);
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--dark-bg);
+  color: var(--text-primary);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Game Canvas Container */
+#app {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* UI Overlay */
+#ui-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  padding: 2rem;
+}
+
+/* Stats Panel */
+.ui-panel {
+  background: linear-gradient(135deg, var(--dark-panel) 0%, hsla(240, 15%, 12%, 0.95) 100%);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--primary-cyan);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--glow-cyan), inset 0 0 20px hsla(180, 100%, 50%, 0.1);
+  display: inline-block;
+  animation: slideInDown 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.stat-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-family: 'Orbitron', monospace;
+}
+
+.stat-item:last-child {
+  margin-bottom: 0;
+}
+
+.stat-item .label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  min-width: 100px;
+  font-weight: 500;
+}
+
+.stat-item .value {
+  font-size: 1.75rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--primary-cyan) 0%, var(--primary-magenta) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: var(--glow-cyan);
+  min-width: 120px;
+  transition: all 0.3s ease;
+}
+
+.stat-item .value:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+.stat-item .unit {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Controls Hint */
+.controls-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark-overlay);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--primary-magenta);
+  border-radius: 8px;
+  padding: 1rem 2rem;
+  text-align: center;
+  box-shadow: var(--glow-magenta);
+  animation: fadeIn 1s ease 0.5s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.controls-hint p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.controls-hint p:first-child {
+  font-size: 1.1rem;
+  color: var(--primary-cyan);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.controls-hint strong {
+  color: var(--text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #ui-overlay {
+    padding: 1rem;
+  }
+
+  .ui-panel {
+    padding: 1rem;
+  }
+
+  .stat-item .label {
+    font-size: 0.75rem;
+    min-width: 70px;
+  }
+
+  .stat-item .value {
+    font-size: 1.25rem;
+    min-width: 80px;
+  }
+
+  .stat-item .unit {
+    font-size: 0.7rem;
+  }
+
+  .controls-hint {
+    bottom: 1rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  .controls-hint p {
+    font-size: 0.8rem;
+  }
+
+  .controls-hint p:first-child {
+    font-size: 0.95rem;
+  }
+}
+
+/* Loading Animation */
+.loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-family: 'Orbitron', monospace;
+  color: var(--primary-cyan);
+  text-shadow: var(--glow-cyan);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+/* Micro-animations for interactive feel */
+.stat-item {
+  transition: transform 0.2s ease;
+}
+
+.stat-item:hover {
+  transform: translateX(5px);
+}

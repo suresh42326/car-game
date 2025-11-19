@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Car Racing Game</title>
+</head>
+
+<body>
+  <!-- UI Overlay -->
+  <div id="ui-overlay">
+    <div class="ui-panel">
+      <div class="stat-item">
+        <span class="label">Speed</span>
+        <span id="speed-value" class="value">0</span>
+        <span class="unit">km/h</span>
+      </div>
+      <div class="stat-item">
+        <span class="label">Lap Time</span>
+        <span id="lap-time" class="value">00:00.0</span>
+      </div>
+      <div class="stat-item">
+        <span class="label">Lap</span>
+        <span id="lap-count" class="value">1/3</span>
+      </div>
+      <div class="stat-item">
+        <span class="label">Best Time</span>
+        <span id="best-time" class="value">--:--.-</span>
+      </div>
+    </div>
+
+    <div class="controls-hint">
+      <p><strong>Controls:</strong></p>
+      <p>↑ / W - Accelerate | ↓ / S - Brake/Reverse</p>
+      <p>← / A - Turn Left | → / D - Turn Right</p>
+      <p>R - Reset Position | C - Change Camera</p>
+    </div>
+
+    <div id="debug-panel"
+      style="position: absolute; bottom: 10px; right: 10px; color: #00ff00; font-family: monospace; font-size: 12px; text-align: right; pointer-events: none;">
+      <div id="debug-input">Input: None</div>
+      <div id="debug-physics">Physics: Active</div>
+    </div>
+  </div>
+
+  <!-- Game Canvas -->
+  <div id="app"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
